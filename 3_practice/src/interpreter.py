@@ -2,9 +2,10 @@
 
 import argparse
 import csv
+import math
 from pathlib import Path
 
-from .isa import LOAD, READ, STORE, WORD_BYTES, ZERO
+from .isa import LOAD, READ, SQRT, STORE, WORD_BYTES, ZERO
 from .machine_code import decode
 
 WORD_LIMIT = 1 << (WORD_BYTES * 8)
@@ -58,6 +59,8 @@ class VirtualMachine:
             self.accumulator = self.read(self.accumulator + operand)
         elif opcode == STORE:
             self.write(operand, self.accumulator)
+        elif opcode == SQRT:
+            self.write(operand, math.sqrt(self.accumulator))
         else:
             raise ValueError(f"Unsupported opcode: {opcode}")
 

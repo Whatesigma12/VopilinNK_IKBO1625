@@ -58,3 +58,16 @@ STORE записывает ACC в M[B]. Команды считываются и
     200,11
     201,22
     202,33
+
+## Этап 4. SQRT
+
+SQRT вычисляет math.sqrt(ACC) и записывает результат в M[B].
+Аккумулятор не меняется, дробная часть сохраняется.
+
+    python -m src.assembler examples/sqrt.csv sqrt.bin
+    python -m src.interpreter sqrt.bin sqrt_dump.csv 300 302
+
+    address,value
+    300,9.0
+    301,1.4142135623730951
+    302,2
