@@ -1,10 +1,11 @@
-"""Translate a CSV assembly program into intermediate representation."""
+"""Translate a CSV assembly program into machine code."""
 
 import argparse
 import csv
 from pathlib import Path
 
 from .isa import Instruction, MNEMONICS
+from .machine_code import encode, format_bytes
 
 FIELD_COUNT = 2
 
@@ -38,20 +39,32 @@ def read_program(path):
         return parse_program(source)
 
 
+def assemble(instructions):
+    """Combine five-byte encodings into a binary program."""
+    return b"".join(encode(instruction) for instruction in instructions)
+
+
 def main(argv=None):
-    """Parse the CLI arguments and display fields in test mode."""
+    """Handle assembler CLI arguments and write the binary output."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--test-mode", action="store_true")
+    parser.add_argument("--fields", action="store_true")
     args = parser.parse_args(argv)
     try:
         instructions = read_program(args.source)
+        binary = assemble(instructions)
+        args.output.write_bytes(binary)
     except (OSError, ValueError, csv.Error) as error:
         parser.error(str(error))
-    if args.test_mode:
+    print(f"Instructions: {len(instructions)}")
+    if args.fields:
         for instruction in instructions:
             print(instruction.fields())
+    if args.test_mode:
+        for instruction in instructions:
+            print(format_bytes(encode(instruction)))
 
 
 if __name__ == "__main__":

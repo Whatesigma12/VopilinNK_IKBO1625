@@ -14,7 +14,7 @@ read_program открывает файл. В тестовом режиме field
 
 Из каталога 3_practice:
 
-    python -m src.assembler examples/specification.csv spec.bin --test-mode
+    python -m src.assembler examples/specification.csv spec.bin --fields
     python -m unittest discover -s tests -v
 
 Ожидаемый вывод:
@@ -25,5 +25,19 @@ read_program открывает файл. В тестовом режиме field
     A=5, B=880
 
 Параметры: исходный CSV, путь к выходному файлу и --test-mode.
-На этапе 1 выходной путь зарезервирован для этапа 2.
+Для вывода полей этапа 1 в текущей версии используется --fields.
 Дополнительные зависимости и сборка не требуются.
+
+## Этап 2. Машинный код
+
+Команда занимает 5 байт, little-endian. Формула A | (B << 3).
+encode и decode упаковывают и распаковывают поля.
+assemble объединяет команды; format_bytes выводит байты в hex.
+
+    python -m src.assembler examples/specification.csv spec.bin --test-mode
+
+    Instructions: 4
+    0x6E, 0x07, 0x00, 0x00, 0x00
+    0x69, 0x1A, 0x00, 0x00, 0x00
+    0xEB, 0x1D, 0x00, 0x00, 0x00
+    0x85, 0x1B, 0x00, 0x00, 0x00
