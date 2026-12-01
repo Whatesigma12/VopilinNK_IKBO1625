@@ -41,3 +41,20 @@ assemble объединяет команды; format_bytes выводит бай
     0x69, 0x1A, 0x00, 0x00, 0x00
     0xEB, 0x1D, 0x00, 0x00, 0x00
     0x85, 0x1B, 0x00, 0x00, 0x00
+
+## Этап 3. Интерпретатор
+
+Единый словарь памяти содержит слова команд и данные.
+LOAD загружает B в аккумулятор, READ читает M[ACC+B] в ACC,
+STORE записывает ACC в M[B]. Команды считываются из общей памяти.
+Незаполненные ячейки равны 0. Диапазон CSV-дампа включительный.
+
+    python -m src.assembler examples/copy.csv copy.bin
+    python -m src.interpreter copy.bin copy_dump.csv 200 202
+
+Ожидаемый дамп:
+
+    address,value
+    200,11
+    201,22
+    202,33
